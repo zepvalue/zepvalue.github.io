@@ -44,6 +44,17 @@ projects:
     links:
       - { label: site, url: "https://ubqart.com" }
 
+  - id: monstera
+    category: products
+    name: Monstera Events
+    tint: "#eab308"
+    preview: /assets/previews/monstera.png
+    desc: "Gigs, parties, classes and supper clubs near you. Buy a ticket in the app and show the QR code at the door; organisers sell tickets, scan guests in and get paid from their phone."
+    badge: founder
+    meta: web · iOS · Android
+    links:
+      - { label: site, url: "https://monstera.events/" }
+
   - id: luxlife
     category: products
     name: LuxLife
