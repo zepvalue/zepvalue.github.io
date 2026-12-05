@@ -33,12 +33,12 @@ for page in "$A" "$H"; do
   done
   check "$n: tab row has 4 tabs" "[ \"\$(count 'class=\"deck-tab\"' '$page')\" -eq 4 ]"
   check "$n: short tab names" "grep -q 'href=\"#backend\" data-tab=\"2\">Backend<' '$page'"
-  check "$n: 12 project items (no UbqArt)" "[ \"\$(count '<li class=\"panel-item' '$page')\" -eq 12 ]"
-  check "$n: 12 sheet templates (no UbqArt)" "[ \"\$(count '<template id=\"sheet-' '$page')\" -eq 12 ]"
+  check "$n: 11 project items (no UbqArt, no StashCam)" "[ \"\$(count '<li class=\"panel-item' '$page')\" -eq 11 ]"
+  check "$n: 11 sheet templates (no UbqArt, no StashCam)" "[ \"\$(count '<template id=\"sheet-' '$page')\" -eq 11 ]"
   check "$n: sheet dialog" "grep -q '<dialog class=\"sheet\"' '$page'"
   check "$n: 2 case-study labels" "[ \"\$(grep -oE 'class=\"(cs-label|item-cs)\"' '$page' | wc -l | tr -d ' ')\" -eq 2 ]"
   check "$n: UbqArt is not in the deck" "! grep -q 'data-sheet=\"ubqart\"' '$page' && ! grep -q 'id=\"sheet-ubqart\"' '$page'"
-  check "$n: products order is Monstera, LuxLife, zippy-fit, StashCam" "[ \"\$(grep -o 'data-sheet=\"[a-z-]*\"' '$page' | head -4 | tr -d '\n')\" = 'data-sheet=\"monstera\"data-sheet=\"luxlife\"data-sheet=\"zippy-fit\"data-sheet=\"stashcam\"' ]"
+  check "$n: products order is Monstera, LuxLife, zippy-fit, then open source" "[ \"\$(grep -o 'data-sheet=\"[a-z-]*\"' '$page' | head -4 | tr -d '\n')\" = 'data-sheet=\"monstera\"data-sheet=\"luxlife\"data-sheet=\"zippy-fit\"data-sheet=\"firecomm\"' ]"
   check "$n: Monstera links to its site with a screenshot" "grep -q 'href=\"https://monstera.events/\" data-sheet=\"monstera\"' '$page' && grep -q '/assets/previews/monstera.png' '$page' && [ -f '$SITE/assets/previews/monstera.png' ]"
   check "$n: items keep a real link without JS" "grep -q 'href=\"/apps/zippy-fit/\" data-sheet=\"zippy-fit\"' '$page' && grep -q 'href=\"https://luxlife.site/\" data-sheet=\"luxlife\"' '$page'"
   check "$n: 8 list cards have a footer row" "[ \"\$(count 'class=\"item-foot\"' '$page')\" -eq 8 ]"
@@ -87,6 +87,7 @@ check "favicon: manifest has the site name" "grep -q '\"name\":\"Giuseppe Zep V\
 # ── Site-wide ─────────────────────────────────────────────────────────────
 check "no App Store or Google Play links on the site" "! grep -rqE 'itunes\.apple\.com|apps\.apple\.com|play\.google\.com' '$SITE' --include=*.html"
 check "no Jekyll sample post" "[ -z \"\$(find '$SITE' -name '*welcome-to-jekyll*')\" ] && ! grep -q 'Welcome to Jekyll' '$SITE/blog.html'"
+check "no StashCam on the site" "! grep -rqi 'stashcam' '$SITE' --include=*.html && [ ! -e '$SITE/assets/previews/stashcam.png' ]"
 check "tests folder is not published" "[ ! -e '$SITE/tests' ]"
 
 exit $fail
