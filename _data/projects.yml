@@ -78,16 +78,6 @@ projects:
       - { label: site, url: "https://zepvalue.github.io/zippy-fit/" }
       - { label: source, url: "https://github.com/zepvalue/zippy-fit" }
 
-  - id: stashcam
-    category: products
-    name: StashCam
-    tint: "#ec4899"
-    preview: /assets/previews/stashcam.png
-    desc: "Shoot trick videos or anything else. Every photo and video is saved in StashCam’s own gallery, so your main gallery stays clean."
-    meta: iOS · Android
-    links:
-      - { label: site, url: "https://stashcam.onrender.com/" }
-
   - id: firecomm
     category: open-source
     name: firecomm
