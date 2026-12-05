@@ -21,6 +21,7 @@ check "no page for projects without a case study" "[ ! -e '$SITE/apps/luxlife' ]
 check "zippy-fit case study links to its site" "grep -q 'href=\"https://zepvalue.github.io/zippy-fit/\"' '$SITE/apps/zippy-fit/index.html'"
 check "case study meta separates years and language" "grep -q 'class=\"cs-meta\">2018–2020 · JavaScript<' '$SITE/apps/firecomm/index.html'"
 check "nav and footer use proper case" "grep -q 'class=\"nav-brand\" href=\"/\">Giuseppe Zep V<' '$SITE/apps/firecomm/index.html' && grep -q '>Projects</a>' '$SITE/apps/firecomm/index.html' && grep -q 'rel=\"noopener\">GitHub</a>' '$SITE/apps/firecomm/index.html'"
+check "case-study screenshots link to the live site" "grep -q '<a class=\"shot-link\" href=\"https://ubqart.com\"' '$SITE/apps/ubqart/index.html' && grep -q '<a class=\"shot-link\" href=\"https://zepvalue.github.io/zippy-fit/\"' '$SITE/apps/zippy-fit/index.html'"
 check "ubqart case study keeps its screenshot" "grep -q '/assets/previews/ubqart.png' '$SITE/apps/ubqart/index.html' && [ -f '$SITE/assets/previews/ubqart.png' ]"
 
 # ── The projects deck, on /apps/ and on the home page ─────────────────────
@@ -48,6 +49,7 @@ for page in "$A" "$H"; do
   check "$n: list cards have a head row with the title" "[ \"\$(count 'class=\"item-head\"' '$page')\" -eq 8 ]"
   check "$n: downloads say /yr, no arrow glyph" "! grep -q '↓/yr' '$page'"
   check "$n: case study is a footer link in list cards" "grep -q 'class=\"item-cs\">Case study' '$page'"
+  check "$n: sheet screenshots link to the live site (3)" "[ \"\$(count 'class=\"shot-link\"' '$page')\" -eq 3 ] && grep -q '<a class=\"shot-link\" href=\"https://monstera.events/\" target=\"_blank\" rel=\"noopener\"' '$page'"
   check "$n: loads panels.js" "grep -q 'src=\"/assets/js/panels.js\"' '$page'"
 done
 

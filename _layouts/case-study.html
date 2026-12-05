@@ -45,7 +45,7 @@ layout: page
   {% endif %}
 
   {% if hero %}
-  <img class="cs-shot" src="{{ hero }}" alt="{{ p.name }} screenshot" width="1280" height="800" decoding="async">
+  {% include shot.html p=p src=hero class="cs-shot" %}
   {% endif %}
 
   <div class="cs-body">
