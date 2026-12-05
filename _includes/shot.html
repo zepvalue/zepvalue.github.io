@@ -1,0 +1,13 @@
+{%- comment -%}
+  A project screenshot that opens the live site in a new tab.
+  Params: p (project), src (image path), class (img class).
+  The link goes to the project's link labelled "site"; without one the
+  screenshot stays a plain image.
+{%- endcomment -%}
+{%- assign shot_site = include.p.links | where: "label", "site" | first -%}
+{%- capture shot_img -%}<img class="{{ include.class }}" src="{{ include.src }}" alt="{{ include.p.name }} home page" width="1280" height="800" decoding="async">{%- endcapture -%}
+{%- if shot_site -%}
+<a class="shot-link" href="{{ shot_site.url }}" target="_blank" rel="noopener" aria-label="Open the {{ include.p.name }} site (new tab)">{{ shot_img }}<span class="shot-cta" aria-hidden="true">Visit site &nearr;</span></a>
+{%- else -%}
+{{ shot_img }}
+{%- endif -%}

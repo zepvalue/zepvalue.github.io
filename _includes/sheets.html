@@ -18,7 +18,7 @@
       {% if parts.size > 0 %}<p class="sheet-meta">{{ parts | join: " · " }}</p>{% endif %}
     </div>
   </div>
-  {% if p.preview %}<img class="sheet-shot" src="{{ p.preview }}" alt="{{ p.name }} home page" width="1280" height="800" decoding="async">{% endif %}
+  {% if p.preview %}{% include shot.html p=p src=p.preview class="sheet-shot" %}{% endif %}
   <p class="sheet-desc">{{ cs.summary | default: p.desc }}</p>
   {% if cs.stats %}
   <dl class="sheet-stats">
