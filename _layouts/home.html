@@ -3,6 +3,7 @@ layout: default
 ---
 {% assign hire = site.data.hire %}
 <div class="home-wrap">
+  <canvas class="bits" id="bits" aria-hidden="true"></canvas>
   <div class="layout" data-github-user="{{ site.json.github_user }}" data-timezone="{{ site.json.timezone }}">
 
     <!-- ════════ LEFT SIDEBAR — founder story + open source proof ════════ -->
@@ -116,6 +117,8 @@ layout: default
 
 {% include sheets.html %}
 
+<script src="/assets/js/bits-core.js" defer></script>
+<script src="/assets/js/bits.js" defer></script>
 <script src="/assets/js/contrib-core.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
 <script src="/assets/js/panels-core.js" defer></script>

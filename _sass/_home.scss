@@ -10,18 +10,29 @@
   padding: 1.5rem 2rem; // 1.5rem top and bottom keeps 1280×720 free of vertical scroll
   isolation: isolate; // keeps the background layers below behind the content
 
-  // Background, pure CSS and static (nothing moves, no image files):
-  //   ::before  dot grid that fades out towards the screen edges
+  // Background, no image files:
+  //   .bits     animated 0s and 1s (bits.js)
+  //   ::before  dot grid that fades out towards the screen edges; the fallback
+  //             without JS (bits.js adds .has-bits, which hides it)
   //   ::after   faint green glow behind the pitch in the centre column
-  // Both are fixed to the screen, so they stay put on long phone scrolls.
+  // All are fixed to the screen, so they stay put on long phone scrolls.
   &::before,
   &::after {
     content: "";
+  }
+  &::before,
+  &::after,
+  .bits {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
   }
+  .bits {
+    width: 100%;
+    height: 100%;
+  }
+  &.has-bits::before { display: none; }
   &::before {
     background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.5px);
     background-size: 22px 22px;

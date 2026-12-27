@@ -58,6 +58,8 @@ check "home: deck sits in the right column" "grep -q '<aside class=\"sidebar-rig
 check "home: left sidebar and profile stay" "grep -q 'class=\"sidebar-left\"' '$H' && grep -q 'id=\"clock\"' '$H' && grep -q 'id=\"gh-contrib\"' '$H'"
 check "home: still loads home.js" "grep -q 'src=\"/assets/js/home.js\"' '$H'"
 check "home: no languages section" "! grep -q 'gh-lang' '$H' && ! grep -q '>Languages<' '$H'"
+check "home: bit-field background, hidden from screen readers" "grep -q '<canvas class=\"bits\" id=\"bits\" aria-hidden=\"true\">' '$H'"
+check "home: loads the bit-field scripts, core first" "grep -A1 'src=\"/assets/js/bits-core.js\" defer' '$H' | grep -q 'src=\"/assets/js/bits.js\" defer'"
 check "home: one title, Engineer who ships" "grep -A1 'id=\"typed-strings\"' '$H' | tail -1 | grep -qx ' *<span>Engineer who ships</span>'"
 check "home: no Projects link row (the deck replaces it)" "! grep -q 'class=\"link-label\">Projects<' '$H'"
 
